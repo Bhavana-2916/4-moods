@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mood Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mood-focused">
+
+  <!-- Decorative background glow (colors change per mood via CSS) -->
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="page">
+
+    <!-- Site header -->
+    <header class="glass-card header-card">
+      <h1 class="site-title">Mood Board</h1>
+      <p class="site-tagline">Choose a vibe. Transform the page.</p>
+    </header>
+
+    <!-- Mood selector -->
+    <nav class="mood-nav" aria-label="Select a mood">
+      <button class="mood-btn active" type="button" data-mood="focused">Focused</button>
+      <button class="mood-btn" type="button" data-mood="chill">Chill</button>
+      <button class="mood-btn" type="button" data-mood="hype">Hype</button>
+      <button class="mood-btn" type="button" data-mood="sad">Sad</button>
+    </nav>
+
+    <!-- Mood title & description (updated by JavaScript) -->
+    <section class="glass-card mood-card" aria-live="polite">
+      <p class="mood-label">Current Mood</p>
+      <h2 class="mood-title" id="mood-title">Focused</h2>
+      <p class="mood-description" id="mood-description">
+        Deep work and concentration
+      </p>
+    </section>
+
+    <!-- Spotify playlist player -->
+    <section class="glass-card player-card">
+      <h3 class="playlist-name" id="playlist-name">Deep Focus</h3>
+      <div class="player-frame">
+        <iframe
+          id="spotify-player"
+          title="Spotify playlist"
+          src="https://open.spotify.com/embed/playlist/37i9dQZF1DX8NTLI2TptJp?utm_source=generator"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Built with HTML, CSS &amp; JavaScript</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
