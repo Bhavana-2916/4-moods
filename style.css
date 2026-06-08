@@ -1,0 +1,270 @@
+/* Mood Board — GitHub Pages root stylesheet */
+
+:root {
+  --transition: 0.5s ease;
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-blur: blur(18px);
+  --radius: 20px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg);
+  line-height: 1.6;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    font-family var(--transition);
+}
+
+body.mood-focused {
+  --bg: linear-gradient(145deg, #0a1628 0%, #132a4a 50%, #1a3a5c 100%);
+  --glow: radial-gradient(circle at 70% 20%, rgba(59, 130, 246, 0.25), transparent 55%);
+  --font-body: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --text-primary: #e8f0fa;
+  --text-secondary: #9bb4d4;
+  --text-muted: #6b8aab;
+  --accent: #4da3ff;
+  --btn-bg: rgba(77, 163, 255, 0.15);
+  --btn-border: rgba(77, 163, 255, 0.35);
+}
+
+body.mood-chill {
+  --bg: linear-gradient(135deg, #2d1b4e 0%, #1a3d2f 55%, #3d2a5c 100%);
+  --glow: radial-gradient(circle at 30% 80%, rgba(126, 232, 162, 0.2), transparent 50%);
+  --font-body: "Trebuchet MS", "Lucida Sans Unicode", sans-serif;
+  --text-primary: #f0ebe8;
+  --text-secondary: #c8b8e8;
+  --text-muted: #9aab9a;
+  --accent: #7ee8a2;
+  --btn-bg: rgba(126, 232, 162, 0.12);
+  --btn-border: rgba(126, 232, 162, 0.35);
+}
+
+body.mood-hype {
+  --bg: linear-gradient(160deg, #1a0800 0%, #7c2d12 45%, #dc2626 75%, #ea580c 100%);
+  --glow: radial-gradient(circle at 80% 60%, rgba(251, 146, 60, 0.3), transparent 50%);
+  --font-body: Impact, "Arial Black", sans-serif;
+  --text-primary: #fff8f0;
+  --text-secondary: #ffd4a8;
+  --text-muted: #ffb380;
+  --accent: #ffcc00;
+  --btn-bg: rgba(255, 204, 0, 0.15);
+  --btn-border: rgba(255, 204, 0, 0.4);
+}
+
+body.mood-sad {
+  --bg: linear-gradient(180deg, #1a1d24 0%, #252a35 45%, #1e2a3a 100%);
+  --glow: radial-gradient(circle at 50% 30%, rgba(126, 184, 218, 0.15), transparent 55%);
+  --font-body: Georgia, "Times New Roman", Times, serif;
+  --text-primary: #d4dae3;
+  --text-secondary: #9aa8bc;
+  --text-muted: #6b7a8f;
+  --accent: #7eb8da;
+  --btn-bg: rgba(126, 184, 218, 0.12);
+  --btn-border: rgba(126, 184, 218, 0.35);
+}
+
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  background: var(--glow);
+  pointer-events: none;
+  z-index: 0;
+  transition: background var(--transition);
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.header-card {
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+}
+
+.site-title {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: color var(--transition), font-family var(--transition);
+}
+
+.site-tagline {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.mood-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+
+.mood-btn {
+  padding: 0.75rem 0.5rem;
+  border: 1px solid var(--btn-border);
+  border-radius: 12px;
+  background: var(--btn-bg);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    transform 0.3s ease,
+    box-shadow var(--transition);
+}
+
+.mood-btn:hover {
+  transform: translateY(-2px);
+  color: var(--text-primary);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.mood-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mood-btn.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--text-primary);
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+}
+
+.mood-card {
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+}
+
+.mood-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  transition: color var(--transition);
+}
+
+.mood-title {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+  transition: color var(--transition), font-family var(--transition);
+}
+
+.mood-description {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 36ch;
+  margin: 0 auto;
+  transition: color var(--transition);
+}
+
+body.mood-sad .mood-description {
+  font-style: italic;
+}
+
+.player-card {
+  padding: 1.25rem;
+}
+
+.playlist-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  text-align: center;
+  transition: color var(--transition), font-family var(--transition);
+}
+
+.player-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.player-frame iframe {
+  display: block;
+  width: 100%;
+  height: 352px;
+  border: none;
+}
+
+.footer {
+  text-align: center;
+  padding: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+@media (max-width: 600px) {
+  .mood-nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header-card,
+  .mood-card,
+  .player-card {
+    padding: 1.25rem 1rem;
+  }
+
+  .player-frame iframe {
+    height: 300px;
+  }
+}
+
+@media (max-width: 360px) {
+  .page {
+    padding: 1rem 0.75rem 1.5rem;
+  }
+
+  .mood-btn {
+    font-size: 0.78rem;
+    padding: 0.65rem 0.4rem;
+  }
+}

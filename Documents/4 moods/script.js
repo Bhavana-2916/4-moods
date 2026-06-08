@@ -1,5 +1,6 @@
 /**
  * Mood Board — JavaScript
+ * Updates theme, text, and Spotify playlist when a mood is clicked.
  */
 
 const MOODS = {
@@ -8,31 +9,28 @@ const MOODS = {
     description: "Deep work and concentration",
     playlistName: "Deep Focus",
     spotifyUrl:
-      "https://open.spotify.com/embed/playlist/37i9dQZF1DX8Uebhn9wzrS",
+      "https://open.spotify.com/embed/playlist/37i9dQZF1DX8NTLI2TptJp?utm_source=generator",
   },
-
   chill: {
     title: "Chill",
-    description: "Relax and unwind",
+    description: "Relax and relax",
     playlistName: "Chill Hits",
     spotifyUrl:
-      "https://open.spotify.com/embed/playlist/37i9dQZF1DX4WYpdgoIcn6",
+      "https://open.spotify.com/embed/playlist/37i9dQZF1DX3Ogo9pFvBVG?utm_source=generator",
   },
-
   hype: {
     title: "Hype",
     description: "High energy and motivation",
-    playlistName: "Workout Mix",
+    playlistName: "Beast Mode",
     spotifyUrl:
-      "https://open.spotify.com/embed/playlist/37i9dQZF1DX70RN3TfWWJh",
+      "https://open.spotify.com/embed/playlist/37i9dQZF1DX76WlfnD7cZc?utm_source=generator",
   },
-
   sad: {
     title: "Sad",
     description: "Emotional and reflective",
     playlistName: "Peaceful Piano",
     spotifyUrl:
-      "https://open.spotify.com/embed/playlist/37i9dQZF1DX4sWSpwq3LiO",
+      "https://open.spotify.com/embed/playlist/37i9dQZF1DX4sWSpwq3LiO?utm_source=generator",
   },
 };
 
@@ -45,35 +43,32 @@ const moodButtons = document.querySelectorAll(".mood-btn");
 
 function changeMood(mood) {
   const data = MOODS[mood];
-
   if (!data) return;
 
   body.className = "mood-" + mood;
-
   moodTitle.textContent = data.title;
   moodDescription.textContent = data.description;
   playlistName.textContent = data.playlistName;
-
   spotifyPlayer.src = data.spotifyUrl;
 
   moodButtons.forEach((btn) => {
-    btn.classList.remove("active");
-
-    if (btn.dataset.mood === mood) {
-      btn.classList.add("active");
-    }
+    btn.classList.toggle("active", btn.dataset.mood === mood);
   });
 
-  localStorage.setItem("mood", mood);
+  try {
+    localStorage.setItem("mood", mood);
+  } catch (_) {}
 }
 
 moodButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    changeMood(btn.dataset.mood);
-  });
+  btn.addEventListener("click", () => changeMood(btn.dataset.mood));
 });
 
-window.onload = () => {
-  const savedMood = localStorage.getItem("mood") || "focused";
-  changeMood(savedMood);
-};
+document.addEventListener("DOMContentLoaded", () => {
+  let start = "focused";
+  try {
+    const saved = localStorage.getItem("mood");
+    if (saved && MOODS[saved]) start = saved;
+  } catch (_) {}
+  changeMood(start);
+});
